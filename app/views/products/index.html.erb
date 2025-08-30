@@ -1,0 +1,27 @@
+<h1>Products</h1>
+
+<% if current_user %>
+  <p>Welcome, <%= current_user.name %> | <%= button_to "Logout", logout_path, method: :delete %></p>
+  <%= link_to "New Product", new_product_path %>
+<% else %>
+  <%= link_to "Login", login_path %> |
+  <%= link_to "Register", new_user_path %>
+<% end %>
+
+<ul>
+  <% @products.each do |product| %>
+    <li><strong><%= product.name %>
+    </strong>: <%= product.description %>
+    <% if product.images.attached? %>
+      <h3>Product Gallery:</h3>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <% product.images.each do |image| %>
+          <%= image_tag url_for(image), alt: "Product image", width: 200, height: 200, style: "border: 1px solid #ccc;" %>
+          <%= button_to "Delete", product_destroy_image_path(product.id, image.id),method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+
+        <% end %>
+      </div>
+    <% end %>
+    </li>
+  <% end %>
+</ul>
